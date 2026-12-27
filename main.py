@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Forty Seven Receipts: write the whole-visit entry to /output/entry.txt."""
+"""Forty Seven Receipts: write the whole-visit entry to /output/entry.txt.
+
+The length guard runs before anything is written, so an over-limit entry
+fails loudly instead of producing a truncated output file.
+"""
 import os
 import pathlib
 
