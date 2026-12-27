@@ -16,7 +16,10 @@ def main():
     if len(entry) > 1000:
         raise ValueError(f"entry is {len(entry)} characters, over the 1000 limit")
     os.makedirs("/output", exist_ok=True)
-    pathlib.Path("/output/entry.txt").write_text(entry, encoding="utf-8")
+    # Write atomically so a crash mid-write cannot leave a partial entry.
+    tmp = pathlib.Path("/output/.entry.txt.tmp")
+    tmp.write_text(entry, encoding="utf-8")
+    tmp.replace("/output/entry.txt")
 
 
 if __name__ == "__main__":
