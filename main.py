@@ -11,6 +11,8 @@ import pathlib
 def main():
     here = pathlib.Path(__file__).resolve().parent
     entry = (here / "entry.txt").read_text(encoding="utf-8")
+    if not entry.strip():
+        raise ValueError("entry.txt is empty; refusing to write a blank entry")
     if len(entry) > 1000:
         raise ValueError(f"entry is {len(entry)} characters, over the 1000 limit")
     os.makedirs("/output", exist_ok=True)
